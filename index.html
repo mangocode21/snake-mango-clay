@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-bar-card" aria-label="Top controls">
+        <h1>Snake Mango Clay</h1>
+      </section>
+
+      <section class="game-layout" aria-label="Game layout">
+        <section class="board-wrap">
+          <canvas
+            id="gameCanvas"
+            width="480"
+            height="480"
+            aria-label="Snake game board"
+          ></canvas>
+        </section>
+
+        <aside class="side-card" aria-label="Game details and controls">
+          <section class="difficulty-control-wrap" aria-label="Difficulty settings">
+            <div class="difficulty-control">
+              <label for="difficulty">Difficulty</label>
+              <select id="difficulty" aria-label="Select difficulty">
+                <option value="easy">Easy</option>
+                <option value="normal" selected>Normal</option>
+                <option value="hard">Hard</option>
+                <option value="expert">Expert</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="hud-card" aria-label="Game status">
+            <div class="hud-item">
+              <span class="label">Score</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="hud-item">
+              <span class="label">Best</span>
+              <strong id="best">0</strong>
+            </div>
+            <div class="hud-item">
+              <span class="label">Speed</span>
+              <strong id="speed">1x</strong>
+            </div>
+          </section>
+
+          <section class="browser-controls" aria-label="Browser game actions">
+            <button class="browser-action-btn" id="browserPause" aria-label="Pause game">
+              Pause
+            </button>
+            <button class="browser-action-btn" id="browserRestart" aria-label="Restart game">
+              Restart
+            </button>
+          </section>
+
+          <section class="mobile-controls" aria-label="Mobile game actions">
+            <button class="mobile-action-btn" id="mobilePause" aria-label="Pause game">
+              Pause
+            </button>
+            <button class="mobile-action-btn" id="mobileRestart" aria-label="Restart game">
+              Restart
+            </button>
+          </section>
+
+          <section class="help-card" aria-label="Controls">
+            <p><b>Move:</b> Arrow keys or WASD</p>
+            <p><b>Touch:</b> Swipe board</p>
+            <p><b>Pause:</b> Space</p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

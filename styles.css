@@ -1,0 +1,348 @@
+:root {
+  --bg-ivory: #f6f0e7;
+  --bg-cream: #f9f4ec;
+  --text-main: #4d433f;
+  --accent-sage: #9cb7a3;
+  --accent-blush: #d8a9a2;
+  --snake-main: #7ea486;
+  --snake-head: #6c9374;
+  --board-line: #eadfce;
+  --mango-yellow: #f2b548;
+  --mango-orange: #ee9540;
+  --mango-leaf: #6f9a73;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --shell-pad: clamp(10px, 2vmin, 18px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 10% 15%, #fff7ee 0%, transparent 30%),
+    radial-gradient(circle at 85% 20%, #f5e6df 0%, transparent 25%),
+    linear-gradient(160deg, #f7f1e8 0%, #f2e8dc 100%);
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100dvh;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: var(--shell-pad);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(10px, 1.6vmin, 16px);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.4vw + 0.7rem, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.top-bar-card,
+.board-wrap,
+.side-card,
+.hud-item {
+  border-radius: 24px;
+  background: var(--bg-cream);
+  box-shadow:
+    8px 8px 16px rgba(168, 148, 129, 0.22),
+    -8px -8px 16px rgba(255, 255, 255, 0.72),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.top-bar-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  min-height: 0;
+}
+
+.difficulty-control {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.difficulty-control label {
+  opacity: 0.85;
+  font-weight: 600;
+}
+
+.difficulty-control select {
+  border: 0;
+  outline: 0;
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 7px 12px;
+  min-width: 106px;
+  font: inherit;
+  font-weight: 700;
+  background: #f8f2e8;
+  box-shadow:
+    inset 3px 3px 7px rgba(181, 162, 142, 0.22),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+}
+
+.difficulty-control-wrap {
+  display: grid;
+}
+
+.side-card .difficulty-control {
+  justify-content: start;
+}
+
+.game-layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 280px);
+  gap: clamp(12px, 2vmin, 18px);
+  align-items: center;
+  justify-content: center;
+}
+
+.board-wrap {
+  min-height: 0;
+  height: 100%;
+  padding: clamp(10px, 1.8vmin, 14px);
+  display: grid;
+  place-items: center;
+}
+
+canvas {
+  width: min(100%, calc(100dvh - 180px));
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  border-radius: 18px;
+  display: block;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  background: var(--bg-ivory);
+  box-shadow:
+    inset 6px 6px 10px rgba(183, 164, 145, 0.3),
+    inset -6px -6px 10px rgba(255, 255, 255, 0.78);
+}
+
+.side-card {
+  min-height: 0;
+  height: min(100%, 560px);
+  padding: 14px;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 12px;
+  align-content: start;
+}
+
+.hud-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.hud-item {
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow:
+    inset 4px 4px 8px rgba(181, 162, 142, 0.22),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.75);
+}
+
+.label {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.8;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.browser-controls,
+.mobile-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mobile-controls {
+  display: none;
+}
+
+.browser-action-btn,
+.mobile-action-btn {
+  border: 0;
+  border-radius: 999px;
+  min-height: 42px;
+  padding: 0 14px;
+  color: var(--text-main);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  background: #f8f2e8;
+  box-shadow:
+    6px 6px 12px rgba(168, 148, 129, 0.2),
+    -5px -5px 11px rgba(255, 255, 255, 0.7),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.4);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.browser-action-btn:active,
+.mobile-action-btn:active {
+  box-shadow:
+    inset 4px 4px 8px rgba(172, 151, 131, 0.24),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.7);
+}
+
+.help-card {
+  min-height: 0;
+  padding: 2px 2px 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.help-card p {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .board-wrap {
+    align-self: center;
+  }
+
+  .side-card {
+    width: min(100%, 720px);
+    height: auto;
+    margin: 0 auto;
+    grid-template-rows: auto auto auto auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .top-bar-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 10px 12px;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .difficulty-control {
+    justify-content: center;
+  }
+
+  .side-card .difficulty-control {
+    justify-content: center;
+  }
+
+  .game-layout {
+    gap: 10px;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .board-wrap {
+    padding: 10px;
+  }
+
+  canvas {
+    width: min(100%, calc(100dvh - 300px));
+  }
+
+  .side-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .browser-controls {
+    display: none;
+  }
+
+  .mobile-controls {
+    display: grid;
+  }
+
+  .browser-action-btn,
+  .mobile-action-btn {
+    min-height: 40px;
+    font-size: 0.9rem;
+  }
+
+  .help-card {
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 {
+    font-size: 1rem;
+  }
+
+  .difficulty-control {
+    font-size: 0.8rem;
+  }
+
+  .difficulty-control select {
+    min-width: 98px;
+    padding-inline: 10px;
+  }
+
+  .hud-item {
+    padding: 8px 6px;
+  }
+
+  .label {
+    font-size: 0.66rem;
+  }
+
+  canvas {
+    width: min(100%, calc(100dvh - 316px));
+  }
+}
